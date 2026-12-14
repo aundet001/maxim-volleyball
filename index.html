@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxim Volleyball – Volleyballtrainer & Online-Kurse</title>
+<meta name="claude:search" content="One-page website for a volleyball coach offering hall training, online courses and one-to-one sessions. Visitors read the offer, the steps to start and contact details. Bold blue, lime and orange sports style with a court-line hero and an illustrated volleyball. Landing page, trainer website.">
+
+<meta name="description" content="Volleyballtraining in der Halle und Online-Kurse mit Maxim. Technik, Taktik und Athletik für Anfänger und Fortgeschrittene.">
+<meta name="theme-color" content="#3550a3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#3550a3; --navy:#232a63; --lime:#d4d900; --orange:#ee7219;
+    --white:#ffffff; --ink:#1b1f45;
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Lato,system-ui,sans-serif;color:var(--white);background:var(--blue);line-height:1.55;font-size:17px}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1}
+  .shadow{text-shadow:4px 4px 0 var(--navy)}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(53,80,163,.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(212,217,0,.25)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:"Lilita One";font-size:24px;color:var(--lime);text-decoration:none}
+  .logo span{color:var(--orange)}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav ul a{text-decoration:none;font-weight:700;font-size:15px;opacity:.9}
+  nav ul a:hover{color:var(--lime)}
+  @media(max-width:700px){nav ul{display:none}}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;padding:88px 0 110px}
+  .court{position:absolute;inset:32px;border:2px solid rgba(212,217,0,.35);pointer-events:none}
+  .court::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:5px solid rgba(212,217,0,.35)}
+  .court::after{content:"";position:absolute;left:33.3%;right:33.3%;top:0;bottom:0;border-left:2px solid rgba(212,217,0,.35);border-right:2px solid rgba(212,217,0,.35)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+  .pill{display:inline-block;border:2px solid var(--lime);color:var(--lime);border-radius:999px;padding:6px 16px;font-weight:900;font-size:13px;letter-spacing:.14em;background:var(--blue)}
+  .hero h1{font-size:clamp(64px,11vw,128px);color:var(--lime);margin:22px 0 4px}
+  .hero h1 em{display:block;font-style:normal;color:var(--orange);font-size:.48em;letter-spacing:.04em;margin-top:6px}
+  .hero p.lead{font-size:20px;max-width:30ch;margin:22px 0 32px;background:var(--blue)}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;font-weight:900;padding:15px 26px;border-radius:999px;font-size:16px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-lime{background:var(--lime);color:var(--ink);box-shadow:4px 4px 0 var(--navy)}
+  .btn-ghost{border:2px solid var(--white);color:var(--white);background:var(--blue)}
+  .ball{width:100%;max-width:340px;justify-self:center;filter:drop-shadow(10px 12px 0 var(--navy))}
+  @media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.ball{max-width:220px;order:-1}}
+
+  /* Sections */
+  section{padding:96px 0}
+  .lime-bg{background:var(--lime);color:var(--ink)}
+  .lime-bg h2{color:var(--blue)}
+  h2{font-size:clamp(40px,6vw,64px);margin-bottom:14px}
+  .sub{font-size:19px;max-width:56ch;margin-bottom:48px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:860px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--white);border-radius:var(--r);padding:30px 28px;box-shadow:6px 6px 0 var(--blue)}
+  .card .num{font-family:"Lilita One";color:var(--orange);font-size:34px}
+  .card h3{font-size:28px;color:var(--blue);margin:8px 0 12px}
+  .card ul{list-style:none;margin-top:14px}
+  .card li{padding-left:22px;position:relative;margin:6px 0}
+  .card li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--lime);border:2px solid var(--blue)}
+
+  .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+  @media(max-width:800px){.about{grid-template-columns:1fr}}
+  .photo{aspect-ratio:4/5;border-radius:var(--r);border:3px dashed var(--lime);display:grid;place-items:center;text-align:center;color:var(--lime);font-weight:700;padding:20px}
+  .about h2{color:var(--lime)}
+  .facts{display:flex;gap:36px;margin-top:30px;flex-wrap:wrap}
+  .facts b{display:block;font-family:"Lilita One";font-weight:400;font-size:44px;color:var(--orange);line-height:1}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+  .step{border-top:4px solid var(--blue);padding-top:18px}
+  .step h3{font-size:26px;color:var(--blue);margin-bottom:8px}
+
+  .contact{text-align:center}
+  .contact h2{color:var(--lime)}
+  .contact .sub{margin:0 auto 40px}
+  .clinks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+  .clink{background:var(--navy);border:2px solid rgba(212,217,0,.5);border-radius:var(--r);padding:20px 28px;text-decoration:none;min-width:230px}
+  .clink small{display:block;color:var(--lime);font-weight:900;letter-spacing:.12em;font-size:12px;margin-bottom:4px}
+  .clink:hover{border-color:var(--lime)}
+
+  footer{background:var(--navy);padding:34px 0;font-size:14px;opacity:.95}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .todo{background:var(--orange);color:var(--ink);padding:1px 6px;border-radius:4px;font-weight:700}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">MAXIM <span>VOLLEYBALL</span></a>
+    <ul>
+      <li><a href="#angebot">Angebot</a></li>
+      <li><a href="#ueber">Über mich</a></li>
+      <li><a href="#ablauf">Ablauf</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="court" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill">VOLLEYBALL COACH</span>
+      <h1 class="shadow">MAXIM<em>VOLLEYBALL</em></h1>
+      <p class="lead">Hallentraining und Online-Kurse für alle, die besser baggern, pritschen, aufschlagen und angreifen wollen.</p>
+      <div class="btns">
+        <a class="btn btn-lime" href="#kontakt">Probetraining anfragen</a>
+        <a class="btn btn-ghost" href="#angebot">Kurse ansehen</a>
+      </div>
+    </div>
+    <svg class="ball" viewBox="0 0 200 200" role="img" aria-label="Volleyball">
+      <circle cx="100" cy="100" r="89.5" fill="#9aa20f"/>
+      <circle cx="92.1" cy="92.1" r="81.6" fill="#d4d900"/>
+      <g fill="none" stroke="#3550a3" stroke-width="5.3" stroke-linecap="round">
+            <path d="M100.0 100.0 L101.5 97.3 L102.9 94.5 L104.3 91.7 L105.5 88.8 L106.6 85.9 L107.6 82.9 L108.5 79.9 L109.3 76.9 L110.0 73.9 L110.6 70.8 L111.1 67.7 L111.5 64.6 L111.8 61.5 L111.9 58.4 L112.0 55.3 L111.9 52.1 L111.8 49.0 L111.5 45.9 L111.1 42.8 L110.6 39.7 L110.0 36.7 L109.3 33.6 L108.5 30.6 L107.6 27.6 L106.6 24.7 L105.5 21.7 L104.3 18.9 L102.9 16.0 L101.5 13.3 L100.0 10.5"/>
+      <path d="M115.5 119.8 L117.5 116.7 L119.5 113.6 L121.3 110.5 L123.0 107.3 L124.6 104.0 L126.2 100.7 L127.6 97.3 L128.9 93.9 L130.1 90.4 L131.2 86.9 L132.1 83.4 L133.0 79.8 L133.7 76.3 L134.3 72.7 L134.8 69.0 L135.2 65.4 L135.5 61.8 L135.6 58.1 L135.7 54.4 L135.6 50.8 L135.4 47.1 L135.1 43.5 L134.6 39.9 L134.1 36.3 L133.4 32.7 L132.6 29.1 L131.7 25.6 L130.7 22.0 L129.6 18.6 L128.3 15.1"/>
+      <path d="M134.6 133.8 L136.6 130.8 L138.6 127.8 L140.4 124.7 L142.2 121.6 L143.9 118.4 L145.5 115.2 L147.1 112.0 L148.5 108.7 L149.9 105.4 L151.1 102.0 L152.3 98.6 L153.4 95.2 L154.4 91.7 L155.3 88.3 L156.1 84.8 L156.9 81.2 L157.5 77.7 L158.0 74.2 L158.5 70.6 L158.9 67.0 L159.1 63.4 L159.3 59.8 L159.4 56.2 L159.3 52.7 L159.2 49.1 L159.0 45.5 L158.7 41.9 L158.3 38.3 L157.8 34.8 L157.2 31.2"/>
+      <path d="M100.0 100.0 L96.9 100.1 L93.8 100.2 L90.6 100.5 L87.5 100.9 L84.5 101.4 L81.4 102.0 L78.4 102.7 L75.3 103.5 L72.4 104.4 L69.4 105.4 L66.5 106.5 L63.6 107.7 L60.8 109.1 L58.0 110.5 L55.3 112.0 L52.6 113.6 L50.0 115.3 L47.4 117.1 L44.9 119.0 L42.5 120.9 L40.1 123.0 L37.8 125.1 L35.6 127.3 L33.5 129.6 L31.5 132.0 L29.5 134.4 L27.6 136.9 L25.8 139.4 L24.1 142.1 L22.5 144.7"/>
+      <path d="M109.4 76.7 L105.7 76.5 L102.1 76.3 L98.4 76.3 L94.8 76.4 L91.1 76.7 L87.5 77.0 L83.9 77.5 L80.2 78.1 L76.7 78.7 L73.1 79.6 L69.6 80.5 L66.1 81.5 L62.6 82.7 L59.2 83.9 L55.8 85.3 L52.4 86.8 L49.1 88.4 L45.9 90.1 L42.7 91.9 L39.6 93.8 L36.5 95.8 L33.5 97.9 L30.6 100.1 L27.8 102.4 L25.0 104.8 L22.3 107.2 L19.7 109.8 L17.1 112.4 L14.7 115.1 L12.3 117.9"/>
+      <path d="M112.0 53.2 L108.4 52.9 L104.8 52.7 L101.2 52.6 L97.6 52.7 L94.0 52.8 L90.4 53.0 L86.8 53.3 L83.3 53.7 L79.7 54.1 L76.2 54.7 L72.6 55.4 L69.1 56.2 L65.6 57.0 L62.2 58.0 L58.7 59.0 L55.3 60.1 L51.9 61.3 L48.6 62.7 L45.3 64.0 L42.0 65.5 L38.8 67.1 L35.6 68.7 L32.4 70.5 L29.3 72.3 L26.3 74.2 L23.3 76.2 L20.3 78.2 L17.4 80.3 L14.6 82.6 L11.8 84.8"/>
+      <path d="M100.0 100.0 L101.6 102.7 L103.3 105.3 L105.1 107.9 L107.0 110.3 L108.9 112.8 L111.0 115.1 L113.1 117.4 L115.3 119.6 L117.6 121.8 L120.0 123.8 L122.4 125.8 L124.9 127.6 L127.5 129.4 L130.1 131.1 L132.7 132.7 L135.5 134.3 L138.3 135.7 L141.1 137.0 L144.0 138.2 L146.9 139.3 L149.8 140.4 L152.8 141.3 L155.8 142.1 L158.9 142.8 L161.9 143.4 L165.0 143.9 L168.1 144.2 L171.2 144.5 L174.4 144.7 L177.5 144.7"/>
+      <path d="M75.1 103.5 L76.7 106.8 L78.5 110.0 L80.3 113.2 L82.2 116.3 L84.2 119.4 L86.3 122.3 L88.6 125.2 L90.9 128.1 L93.3 130.8 L95.8 133.5 L98.3 136.1 L101.0 138.6 L103.7 141.1 L106.5 143.4 L109.4 145.6 L112.4 147.8 L115.4 149.9 L118.5 151.8 L121.6 153.7 L124.8 155.4 L128.1 157.1 L131.4 158.6 L134.8 160.0 L138.2 161.4 L141.6 162.6 L145.1 163.7 L148.6 164.7 L152.2 165.6 L155.7 166.3 L159.3 167.0"/>
+      <path d="M53.5 113.1 L55.0 116.3 L56.7 119.5 L58.4 122.6 L60.2 125.7 L62.1 128.8 L64.1 131.8 L66.1 134.8 L68.2 137.7 L70.4 140.5 L72.7 143.3 L75.1 146.0 L77.5 148.7 L80.0 151.3 L82.5 153.8 L85.1 156.2 L87.8 158.6 L90.6 160.9 L93.4 163.2 L96.2 165.4 L99.1 167.5 L102.1 169.5 L105.1 171.4 L108.2 173.3 L111.3 175.1 L114.5 176.8 L117.7 178.4 L121.0 179.9 L124.3 181.3 L127.6 182.7 L131.0 183.9"/>
+      </g>
+      <circle cx="100" cy="100" r="89.5" fill="none" stroke="#232a63" stroke-width="5.3"/>
+    </svg>
+  </div>
+</header>
+
+<section class="lime-bg" id="angebot">
+  <div class="wrap">
+    <h2>Mein Angebot</h2>
+    <p class="sub">Egal ob du gerade anfängst oder im Verein spielst – wir arbeiten an genau den Dingen, die dich auf dem Feld weiterbringen.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="num">01</div>
+        <h3>Hallentraining</h3>
+        <p>Training in kleinen Gruppen mit viel Ballkontakt.</p>
+        <ul><li>Annahme & Abwehr</li><li>Zuspiel & Angriff</li><li>Aufschlag mit System</li></ul>
+      </article>
+      <article class="card">
+        <div class="num">02</div>
+        <h3>Online-Kurse</h3>
+        <p>Videokurse zum Mitmachen – zu Hause oder in der Halle.</p>
+        <ul><li>Technik Schritt für Schritt</li><li>Athletik & Sprungkraft</li><li>Trainingspläne zum Download</li></ul>
+      </article>
+      <article class="card">
+        <div class="num">03</div>
+        <h3>Einzeltraining</h3>
+        <p>Individuelle Analyse und gezielte Arbeit an deinen Schwächen.</p>
+        <ul><li>Video-Analyse deines Spiels</li><li>Positionstraining</li><li>Vorbereitung auf Saison & Turniere</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="ueber">
+  <div class="wrap about">
+    <div class="photo">Hier kommt dein Foto hin<br>(Datei: foto.jpg)</div>
+    <div>
+      <h2 class="shadow">Über mich</h2>
+      <p class="sub" style="margin-bottom:0">Ich bin Maxim, Volleyballtrainer. Mein Ziel: Training, das Spaß macht und messbar besser macht. <span class="todo">Text ergänzen: Erfahrung, Verein, Lizenz</span></p>
+      <div class="facts">
+        <div><b>Halle</b>Gruppentraining</div>
+        <div><b>Online</b>Videokurse</div>
+        <div><b>1:1</b>Einzeltraining</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lime-bg" id="ablauf">
+  <div class="wrap">
+    <h2>So startest du</h2>
+    <p class="sub">In drei Schritten zum ersten Training.</p>
+    <div class="steps">
+      <div class="step"><h3>1. Anfragen</h3><p>Schreib mir kurz, was du spielst und was du verbessern willst.</p></div>
+      <div class="step"><h3>2. Probetraining</h3><p>Wir lernen uns kennen und schauen, wo du stehst.</p></div>
+      <div class="step"><h3>3. Loslegen</h3><p>Du bekommst deinen Platz im Kurs oder deinen persönlichen Plan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <h2 class="shadow">Kontakt</h2>
+    <p class="sub">Fragen zu Kursen oder Probetraining? Melde dich einfach.</p>
+    <div class="clinks">
+      <a class="clink" href="tel:+490000000000"><small>TELEFON</small>+49 000 0000000</a>
+      <a class="clink" href="mailto:maxim.volleyball.coach@gmail.com"><small>E-MAIL</small>maxim.volleyball.coach@gmail.com</a>
+      <a class="clink" href="https://instagram.com/maxim.volleyball"><small>INSTAGRAM</small>@maxim.volleyball</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Maxim Volleyball</span>
+    <span>Impressum & Datenschutz: <span class="todo">Angaben ergänzen (Pflicht in DE)</span></span>
+  </div>
+</footer>
+
+</body>
+</html>
